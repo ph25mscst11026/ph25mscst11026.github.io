@@ -168,6 +168,36 @@ const hero = `
 `;
 
 const home = `${hero}
+  <section class="home-spotlight" id="spotlight" aria-labelledby="home-spotlight-title">
+    <div class="home-spotlight-inner">
+      <div class="home-spotlight-copy">
+        <p class="eyebrow">RECENT ACTIVITY · 4 DECEMBER 2026</p>
+        <h2 id="home-spotlight-title">Spotlight</h2>
+        <h3>Europa Clipper, seen from IIT Hyderabad</h3>
+        <p>Nakshatra members and IIT Hyderabad faculty joined NASA JPL scientist Dr Murthy Gudipati to capture images of Europa Clipper during its Earth flyby. Their observation was part of the global Eyes on Europa campaign.</p>
+        <div class="home-spotlight-links">
+          <a class="button" href="https://www.instagram.com/p/DgkhG97k4Lr/?evlk=MWtjaTJncHc5OWU1Ng%3D%3D" target="_blank" rel="noopener noreferrer">See the observation</a>
+          <div class="home-spotlight-press" aria-label="News coverage">
+            <span>IN THE NEWS</span>
+            <a href="https://timesofindia.indiatimes.com/city/hyderabad/iith-team-captures-snaps-of-nasa-spacecraft-during-earth-flyby/articleshow/136487958.cms" target="_blank" rel="noopener noreferrer">Times of India</a>
+            <a href="https://dailypioneer.com/hyderabad/iit-hyderabad-team-captures-imagesof-nasas-europa-clipper" target="_blank" rel="noopener noreferrer">The Daily Pioneer</a>
+            <a href="https://telanganatoday.com/iith-team-observes-europa-clipper" target="_blank" rel="noopener noreferrer">Telangana Today</a>
+          </div>
+        </div>
+      </div>
+      <div class="home-spotlight-gallery" aria-label="Europa Clipper observation photos">
+        <figure class="home-spotlight-image home-spotlight-poster">
+          <img src="assets/europa-clipper-iith-2026.webp" alt="IIT Hyderabad poster announcing the team's Europa Clipper observation" width="1080" height="1350" loading="lazy" decoding="async">
+        </figure>
+        <figure class="home-spotlight-image home-spotlight-team-one">
+          <img src="gallary/IITH Team-1.jpeg" alt="IIT Hyderabad observation team beside a large telescope on a rooftop at night" width="1600" height="1200" loading="lazy" decoding="async">
+        </figure>
+        <figure class="home-spotlight-image home-spotlight-team-two">
+          <img src="gallary/IITH Team-2.jpeg" alt="IIT Hyderabad students and researchers with their telescope during the Europa Clipper observation" width="1600" height="1200" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
   <section class="mission mission-overview section-pad" id="mission" aria-labelledby="mission-title">
     <div class="mission-intro">
       <div>
@@ -209,7 +239,7 @@ const home = `${hero}
   </section>
   <section class="join-band" id="join">
     <p class="eyebrow">EVERY GREAT JOURNEY BEGINS WITH A QUESTION</p>
-    <h2>Bring your <em>curiosity.</em></h2>
+    <h2>Bring your <em>curiosity</em></h2>
     <p>Join Nakshatra, or request a visit to the telescope if you are outside IIT Hyderabad.</p>
     <div>
       ${ext(LINK.join, 'Join Nakshatra', 'button button-light')}
