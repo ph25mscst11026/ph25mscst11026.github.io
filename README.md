@@ -1,56 +1,51 @@
 # Nakshatra Astronomy Club website
 
-A static HTML, CSS, and JavaScript redesign of the publicly accessible Nakshatra Astronomy Club IITH site. Open `index.html` in a browser, or serve this directory with `python3 -m http.server 8000`.
+This is a static HTML, CSS, and JavaScript website. There is no build step or package installation. Open `index.html` in a browser, or run `python3 -m http.server 8000` in this folder and visit `http://localhost:8000`.
 
-## Pages
+## Where to edit content
 
-| Local page | Original source |
+The visible page content is in the HTML file for that page. Find the section you want to change and edit its text, link, or image path there.
+
+| Website page | File |
 | --- | --- |
-| `index.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/home |
-| `objects-of-interest.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/objects-of-interests |
-| `events.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/events |
-| `activities-around.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/activities-around |
-| `ado.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/ado |
-| `members-area.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/members-area |
-| `gallery.html` | https://sites.google.com/phy.iith.ac.in/nakshatraclubiith/gallery |
+| Home, Spotlight, and observation sessions | `index.html` |
+| Objects of Interest | `objects-of-interest.html` |
+| Events and calendar | `events.html` |
+| Activities Around | `activities-around.html` |
+| Advanced Darksky Observatory | `ado.html` |
+| Members Area | `members-area.html` |
+| Gallery | `gallery.html` |
 
-All seven original navigation sections are represented. The homepage preserves the club's Department of Physics connection, outreach purpose, talks, observation sessions, student activities, and 14-inch telescope. Objects of Interest covers all six topics on the source page. Events identifies the December 2023 workshop and 2022 sky calendar as historical. Activities Around contains the original Webb and Chandrayaan-3 features as archive items. ADO covers the observatory's history and source-described plans. Members Area includes the five groups and publicly listed team members. Gallery uses the accessible original images.
+Each page has a short comment above its editable content. To add another item to a list, copy one nearby `<article>`, `<li>`, or gallery button, then change its content. To remove an item, remove its complete opening and closing tags. Keep the surrounding container and section tags.
 
-## Content and source notes
+### Add a gallery image
 
-- The club's original artwork and photographs in `assets/` were downloaded from the publicly accessible original Google Sites pages. The news clipping and telescope product image were available in the original Gallery. The original Gallery also names a Moon image, but that image was not present in the accessible page assets; this site does not invent a replacement club photograph.
-- The homepage invitation background is an original generated comet scene (`assets/comet-lunar-horizon.webp`).
-- The join form, telescope visit form, contact document, Facebook, YouTube, and IIT Hyderabad location links point to the destinations on the original site. They open externally; this site does not pretend to collect submissions.
-- The source lists an October 2026–June 2027 observing schedule as “Coming Soon.” No event dates have been invented.
-- The ADO source says operations will resume in October 2026. Confirm its current status with the club before treating that as operational.
-- The source lists people and observatory specifications that may have changed. Check the original site or contact the club before publishing updated claims.
-- The original Home and Activities Around pages contain YouTube embeds. Their video IDs were recovered from the page source and linked directly in the redesign.
+Put the image in the existing `gallary/` folder, then copy a gallery button in `gallery.html` and change these three values:
 
-## Implementation
+```html
+<button class="gallery-item gallery-item--observation" type="button" data-gallery aria-label="View YOUR CAPTION">
+  <img src="gallary/your-image.jpeg" alt="Describe what is in the image" loading="lazy">
+</button>
+```
 
-No build step or dependencies are required. `script.js` stores navigation, content, and official links centrally. `style.css` provides responsive layouts, focus states, and reduced-motion support. The homepage hero uses the user-supplied Milky Way image with separate desktop and mobile crops. The gallery dialog supports keyboard arrows and Escape.
+The gallery viewer reads the image and caption from the HTML. You do not need to edit JavaScript or assign a number.
 
-The homepage hero uses the [Milky Way image supplied by the user](https://share.google/uJWDlqaTymD0oBefm), originally linked from Magnific.
+### Add a slideshow image
 
-### Typography and visual direction
+In `index.html`, copy one `.hero-carousel-slide` inside `.hero-carousel-track`. Change `data-caption`, the image `src`, and its `alt` text. In `ado.html`, copy one `.ado-gallery-slide` and change its image `src` and `alt` text. JavaScript creates the navigation dots and loop copies automatically. Keep at least one slide in each slideshow.
 
-The visual direction follows [SpaceX's website](https://www.spacex.com/): full-screen photographic panels, all-caps headings and navigation, black and white contrast, and outlined actions. The locally hosted D-DIN typeface is distributed under the SIL Open Font License; its license is in `assets/fonts/OFL-1.1.txt` and the font source is https://github.com/amcchord/datto-d-din. `main.css` applies the visual system across all seven pages while retaining Nakshatra's own identity, content, links, and imagery.
+### Update members, events, or news
 
-The ADO page hero uses a [NASA photograph of the Milky Way above Earth's horizon](https://www.nasa.gov/image-article/milky-way-extends-above-earths-horizon/) from the International Space Station. Other astronomical photography and credits are noted above.
+- In `members-area.html`, copy a `.member-profile` card for a person. Update the initials, name, role, and description in that card.
+- In `events.html`, edit the workshop card, meteor shower cards, or the `<li>` dates and note paragraphs inside each calendar group.
+- In `activities-around.html`, copy an `.activity-story` article to add a story. Update its date, image, title, description, source link, and image credit together.
 
-### Photography used across the site
+## Shared navigation, footer, and behavior
 
-The Members Area hero and homepage observation feature use the original Nakshatra stargazing photograph (`assets/home-1.jpg`). The homepage student feature uses the original sky chart (`assets/home-2.gif`). A generated starfield (`assets/mission-starfield.webp`) fills the homepage activities section, with dark edge gradients to blend into nearby sections.
+`script.js` contains the shared navigation labels, form and social links, header, footer, and interactive behavior. Change the `LINK` object near the top when an official form or social URL changes. When a page is added or renamed, update both `nav` and `pageTitle`. Page content belongs in the HTML files.
 
-The original Andromeda image remains as a subdued footer background on every page.
+`main.css` contains all styles. The base layout appears first, followed by the current visual design and page refinements. If a selector appears in both parts, the later rule controls the current appearance. Search for a class name such as `.home-spotlight` to find the relevant rules. Keep the same class names in HTML and CSS when editing content.
 
-| Section | Image source |
-| --- | --- |
-| Home activities | Original Nakshatra photograph and sky chart (`assets/home-1.jpg`, `assets/home-2.gif`) |
-| Home invitation | Original generated comet above a lunar horizon (`assets/comet-lunar-horizon.webp`) |
-| Objects of Interest | [Sombrero Galaxy, NASA/Hubble](https://images.nasa.gov/details/GSFC_20171208_Archive_e001172) |
-| Events | [Meteor shower, NASA](https://images.nasa.gov/details/NHQ202508030001) |
-| Activities Around | [Pillars of Creation, NASA/ESA/CSA/STScI](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-and-miri-composite-image/) |
-| Gallery | [Lunar eclipse, NASA](https://images.nasa.gov/details/KSC-00pp0096) |
+## Before publishing
 
-The six Objects of Interest photographs are from NASA's image library: [lunar eclipse](https://images.nasa.gov/details/KSC-03pd3082), [Jupiter–Saturn conjunction](https://images.nasa.gov/details/NHQ202012220003), [lunar transit](https://images.nasa.gov/details/GSFC_20171208_Archive_e000885), [Helix Nebula](https://images.nasa.gov/details/PIA18164), [spiral galaxy](https://images.nasa.gov/details/GSFC_20171208_Archive_e000687), and [Perseid meteor shower](https://images.nasa.gov/details/NHQ202108110005). Images are stored locally as optimized WebP files.
+Open every changed page at desktop and phone widths. Check that images load, links open the intended pages, and the menu, slideshows, and gallery viewer still work. The site currently uses historical event and member information; verify new facts with the club before publishing them.
